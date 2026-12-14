@@ -4,7 +4,7 @@
 
 **帮你想好怎么回，也提醒你什么时候别发。** 把几句对话、聊天截图或想发的草稿交给你常用的 AI。先听一个靠谱朋友的建议，也可以换个角度，看清这段关系下一步怎么走。
 
-[快速安装](#install) · [四位军师](#views) · [四个互动小剧场](docs/index.html) · [隐私与记忆](#privacy) · [反馈](https://github.com/SongEast5858/junshizaima/issues/new?template=feedback.md)
+[下载离线演示](https://github.com/SongEast5858/junshizaima/releases/download/v0.1.0/junshizaima-demo.html) · [下载 Skill 包](https://github.com/SongEast5858/junshizaima/releases/download/v0.1.0/junshizaima-skill-v0.1.0.zip) · [快速安装](#install) · [四位军师](#views) · [隐私与记忆](#privacy) · [反馈](https://github.com/SongEast5858/junshizaima/issues/new?template=feedback.md)
 
 > **你**　军师在吗？我有个朋友……
 >
@@ -59,7 +59,7 @@
 
 </details>
 
-以上都是虚构对话。下载仓库后，用浏览器打开 [docs/index.html](docs/index.html)，可离线切换四个情境和四种视角。演示使用固定文案，真实建议由你的 AI 助手生成。
+以上都是虚构对话。[下载演示文件](https://github.com/SongEast5858/junshizaima/releases/download/v0.1.0/junshizaima-demo.html)后用浏览器打开，可离线切换四个情境和四种视角。演示使用固定文案，真实建议由你的 AI 助手生成。
 
 <a id="install"></a>
 ## 快速安装
@@ -70,7 +70,7 @@
 npx skills add SongEast5858/junshizaima --skill junshizaima
 ```
 
-也可以[下载 ZIP](https://github.com/SongEast5858/junshizaima/archive/refs/heads/main.zip)，解压后把整个 [skills/junshizaima](skills/junshizaima) 文件夹复制到助手的技能目录。例如 Codex 项目可放到 `.agents/skills/junshizaima/`。新开会话后试试下面这句。
+也可以[直接下载 v0.1.0 安装包](https://github.com/SongEast5858/junshizaima/releases/download/v0.1.0/junshizaima-skill-v0.1.0.zip)，解压后把含有 SKILL.md 的整个 junshizaima 文件夹复制到助手的技能目录。例如 Codex 项目可放到 `.agents/skills/junshizaima/`。新开会话后试试下面这句。
 
 ```text
 $junshizaima 相亲见了两次，最近两次都是我主动约的。她说“这周先不约啦”，我怎么回？
