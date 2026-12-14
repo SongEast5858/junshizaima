@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>军师在吗？ · 试试四种视角</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8ff;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#152958}
+main{max-width:1050px;margin:auto;padding:0 32px 28px}
+header,footer,nav,.switch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:22px 0}
+h1{margin:0;font-size:25px;letter-spacing:-.8px}h1:before{content:"";display:inline-block;width:19px;height:17px;background:#3453ce;border-radius:9px 9px 9px 0;margin-right:9px}
+a{color:#2846bf;text-underline-offset:4px}a.go{color:white;background:#2745b9;padding:8px 18px;border-radius:24px;text-decoration:none;font-weight:bold}
+button{font:inherit;font-size:15px;cursor:pointer;background:transparent;color:inherit;border:0;padding:9px 14px;border-radius:10px}button:hover{background:#eaf0ff}button:focus-visible,a:focus-visible{outline:3px solid #ee8448;outline-offset:3px}
+nav{gap:3px;border-bottom:1px solid #d2ddf4;margin-bottom:24px}nav button{border-radius:0;padding:12px 15px;border-bottom:3px solid transparent}nav [aria-pressed=true]{border-bottom-color:#3453ce;color:#2745b9;font-weight:bold}
+article{display:grid;grid-template-columns:42% 1fr;background:white;box-shadow:0 14px 50px #2443930c;border-radius:24px;overflow:hidden;border:1px solid #dee6f5}
+aside{background:#dfeaff;background-image:radial-gradient(#cbdaf7 1px,transparent 1px);background-size:16px 16px;padding:30px;display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+aside small{background:#dfeaff;font-weight:bold;color:#324b87}
+aside p{padding:10px 14px;border-radius:4px 18px 18px 18px;background:white;max-width:93%;margin:0;box-shadow:0 2px 3px #364f7909}
+aside .me{align-self:flex-end;background:#3652ca;color:white;border-radius:18px 4px 18px 18px}
+#ask{margin:auto 0 0;font-size:22px;line-height:1.48;padding-top:25px;letter-spacing:-.3px}
+section{padding:28px 30px 32px}.switch{gap:4px;display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:27px;background:#f1f4fc;padding:4px;border-radius:13px}
+.switch button{padding:8px 2px;font-size:14px}.switch [aria-pressed=true]{color:#173588;background:#fff;box-shadow:0 2px 6px #253a7930;font-weight:700}
+#action{font-weight:700;color:#3453ce;font-size:14px}#reply{display:block;font-size:25px;line-height:1.45;margin:7px 0 16px;letter-spacing:-.4px}
+#why{min-height:3.3em;margin:0 0 20px}#sign{border-top:1px dashed #c8d3ef;padding-top:15px;font-size:15px}
+#sign b{background:linear-gradient(transparent 58%,#ffe3a1 58%);margin-right:10px}
+details{margin-top:18px;background:white;border:1px solid #dee6f5;border-radius:16px;padding:15px 22px}
+summary{cursor:pointer;font-weight:650}details p{margin:10px 0}details b{color:#3453ce}footer{color:#56688b;font-size:14px}#install pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:13px;background:#edf2ff;border-radius:10px}
+@media(max-width:790px){main{padding:0 15px 15px}header{padding:16px 0}article{grid-template-columns:1fr}aside,section{padding:20px}aside{gap:9px}aside p{padding:7px 12px;font-size:15px}#ask{padding-top:8px;font-size:19px}nav{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-bottom:14px}nav button{padding:7px 1px;font-size:14px}.switch button{font-size:13px}#reply{font-size:22px}.switch{margin-bottom:16px}#why{min-height:0}details{padding:13px 17px}a.go{font-size:14px}}
+</style>
+<main>
+<header><h1>军师在吗？</h1><a href="#install" class="go" id="start">在我的 AI 里用</a></header>
+<nav aria-label="切换情境"></nav>
+<article>
+<aside id="chat" aria-label="虚构聊天"></aside>
+<section>
+<div class="switch" aria-label="切换军师" role="group"></div>
+<div aria-live="polite"><div id="action"></div><strong id="reply"></strong><p id="why"></p><div id="sign"><b>什么时候换做法</b><span></span></div></div>
+</section>
+</article>
+<details id="panel"><summary>军师会诊 · 看四个人怎么想</summary><div></div></details>
+<details id="install"><summary>安装和第一次提问</summary>
+<p>用支持 Agent Skills 的助手。电脑已安装 Node.js 时，可以在终端执行下面的命令，按提示选择助手。</p>
+<pre>npx skills add SongEast5858/junshizaima --skill junshizaima</pre>
+<p>新开对话，输入「军师在吗？我想问她周末要不要一起看展，刚认识一周，怎么开口自然一点？」</p>
+<p>需要更多上下文时，只贴必要的几句，注明谁发的，隐去身份信息。请先了解你所用 AI 服务的隐私设置。</p></details>
+<footer><span>虚构对话演示 · 固定示范，无需上传聊天</span><a href="https://github.com/SongEast5858/junshizaima">查看 GitHub 源码 ↗</a></footer>
+<noscript>需要启用 JavaScript 切换演示，也可直接阅读仓库 README。</noscript>
+</main>
+<script>
+const roles=['兄弟军师','理性军师','清醒军师','成长教练']
+const scenes=[
+{title:'问店名，要再约吗？',stage:'刚认识 · 第一次邀约',chat:['这周末要不要一起吃面？','这周末我想自己待着。','你上次说的那家面馆叫啥？'],ask:'店叫老周面馆。她这么问，我要再约一次吗？',
+ a:'只答所问 · 可以这样回',r:'叫老周面馆～',
+ why:['先把店名给她就行。她还想聊面馆，你就和她聊面馆，周末照她说的留给她。','她明确说想独处。后面的问题只涉及店名，没有改变周末的安排。','别把“哪一家”听成“咱俩哪天去”。再约一遍，她就得再表一次态。','下次先问自己，新消息改变了哪一个决定？没有改变的话，回答她现在问的就够了。'],
+ sign:'她主动提到一起去，再商量时间。只问地址就回地址。'},
+{title:'下次我请，今晚定吗？',stage:'第一次见面后 · 双方都想再见？',chat:['到家啦，今天走了好多路。','我也到了！今天挺开心的，下次换我请你。'],ask:'我也想再见。今晚就把时间定了吗？',
+ a:'回应好感 · 可以这样回',r:'我也挺开心的，下次见呀。',alt:'我也挺开心的。下周你哪天方便？',
+ why:['先接住这句开心。今晚聊到这儿也挺好，不急着把这份期待变成日程表。','对方主动提了下次。如果你想尽快排时间，可以顺势问一次。代价是这轮会从分享感受转到安排日程。','“下次我请”是个好信号，具体哪天还没约好。别先空出整个周末，也不用故意晾着。','想表达开心，就先说开心。只有当你想解决的是日程问题，才需要把日期加进来。'],
+ sign:'给了具体时间再确认。如果转了话题，先不追问。'},
+{title:'总是我主动，还继续吗？',stage:'两次临时取消 · 三天没回',chat:['周三那场电影，还去吗？','抱歉，我又得加班了。','好，你确定有空再找我吧。'],ask:'两次都是我约，也都临时取消了。还要再问吗？',
+ a:'关系分析 · 先暂停安排',r:'这轮先别发，照常安排自己。',
+ why:['你已经把话递过去了。累了就先歇歇，别为了一个还没定的约会一直空着日历。','三天没回说明不了原因。更有用的事实是两次取消后，对方还没有提出替代安排。','别把能不能约成全揽在自己身上。再追一次，这次的协调成本又落在你这里。','给自己留个判断标准。取消本身是一件事，取消后有没有一起补救是另一件事。'],
+ sign:'对方主动给时间并兑现，再看要不要多投入。若仍反复取消且不补约，就停止替两个人安排。'},
+{title:'最后道个歉，可以吗？',stage:'明确边界 · 对方要求停止联系',chat:['能再听我解释一次吗？','别再联系我了。'],ask:'我还有点愧疚，能再发一句道歉吗？',
+ a:'尊重边界 · 不发消息',r:'就停在这里。',why:['想道歉可以理解。把想说的话写给自己，别发出去。','对方明确要求停止联系。道歉同样属于再次联系。','说完最后一句也许能让你舒服点，但对方已经说了不想再收到消息。','这次可以练习用行动表达尊重。先停下来，再想下一次怎么避免同样的问题。'],
+ sign:'不要换账号或托人转达。只有对方日后主动重启某个话题，才按那个话题的范围回应。'}]
+const $=s=>document.querySelector(s)
+let scene=0,role=0
+function node(kind,t,cl=''){const e=document.createElement(kind);e.textContent=t;e.className=cl;return e}
+function choices(sel,labels,act){
+ labels.forEach((t,i)=>{const b=node('button',t);b.onclick=()=>{act(i);render()};$(sel).append(b)})
+}
+choices('nav',scenes.map(x=>x.title),i=>scene=i)
+choices('.switch',roles,i=>role=i)
+function render(){
+ const s=scenes[scene], alt=role===1&&s.alt
+ for(const [sel,k] of [['nav',scene],['.switch',role]])Array.from($(sel).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)))
+ const ask=node('h2',s.ask);ask.id='ask'
+ $('#chat').replaceChildren(node('small',s.stage),...s.chat.map((t,i)=>{let me=i===0||(scene===2&&i===2);const p=node('p',t,me?'me':'');p.setAttribute('aria-label',(me?'我说':'对方说')+t);return p}),ask)
+ $('#action').textContent=alt?'另一种取舍 · 顺势问时间':s.a
+ $('#reply').textContent=alt||s.r
+ $('#why').textContent=s.why[role]
+ $('#sign span').textContent=s.sign
+ const group=$('#panel div')
+ group.replaceChildren(node('p',s.alt?'都赞成回应好感。首选先表达开心，如果更在意早点安排行程，可以今晚问一次。':'共同建议是「'+s.r+'」'))
+ roles.forEach((r,i)=>{const p=node('p','');p.append(node('b',r+'　'),s.why[i]);group.append(p)})
+}
+$('#start').onclick=()=>$('#install').open=true
+render()
+</script>
+</html>
