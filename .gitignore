@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.env*
+*.sqlite*
+*.db
+*.log
+*.zip
+*.pem
+*.key
+*.jsonl
+.junshizaima/
+private/
+local/
+screenshots/
+node_modules/
+.venv/
